@@ -1,27 +1,28 @@
 ---
 import Section from './Section.astro';
 import TagList from './TagList.astro';
+import TrafficVisual from './TrafficVisual.astro';
 import { projects, socials } from '../data/site';
 
 const github = socials.find((s) => s.label === 'GitHub');
+const visuals = { traffic: TrafficVisual };
+const cardClass = 'flex flex-col rounded-lg border border-border bg-surface p-6 transition-colors hover:border-accent/40';
 ---
 
 <Section id="projects" title="Selected work">
   <ul class="grid gap-6 sm:grid-cols-2">
-    {projects.map((project) => (
-      <li
-        class:list={[
-          'flex flex-col rounded-lg border border-border bg-surface p-6 transition-colors hover:border-text-muted/60',
-          project.featured && 'sm:col-span-2',
-        ]}
-      >
-        {project.image && (
-          <img
-            src={project.image}
-            alt={`Screenshot of ${project.title}`}
-            loading="lazy"
-            class="mb-6 aspect-[21/9] w-full rounded-md object-cover"
-          />
+    {projects.map((project) => {
+      const Visual = project.visual && visuals[project.visual];
+      return (
+      <li class:list={[cardClass, project.featured && 'sm:col-span-2']}>
+        {(Visual || project.image) && (
+          <div class="mb-6 aspect-[21/9] overflow-hidden rounded-md border border-white/[0.08]">
+            {Visual ? (
+              <Visual />
+            ) : (
+              <img src={project.image} alt={`Screenshot of ${project.title}`} loading="lazy" class="h-full w-full object-cover" />
+            )}
+          </div>
         )}
         <p class="eyebrow">{project.category}</p>
         <h3 class="mt-2 text-lg font-medium text-text-primary">{project.title}</h3>
@@ -41,12 +42,17 @@ const github = socials.find((s) => s.label === 'GitHub');
           ))}
         </div>
       </li>
-    ))}
+      );
+    })}
+    {github && (
+      <li class={`${cardClass} justify-between`}>
+        <div>
+          <p class="eyebrow">Archive</p>
+          <h3 class="mt-2 text-lg font-medium text-text-primary">More on GitHub</h3>
+          <p class="mt-3 leading-relaxed text-text-secondary">Experiments, coursework and smaller projects.</p>
+        </div>
+        <a href={github.href} target="_blank" rel="noopener noreferrer" class="link mt-6 self-start text-sm">View profile</a>
+      </li>
+    )}
   </ul>
-
-  {github && (
-    <p class="mt-10 text-text-secondary">
-      More on <a href={github.href} target="_blank" rel="noopener noreferrer" class="link">GitHub</a>.
-    </p>
-  )}
 </Section>

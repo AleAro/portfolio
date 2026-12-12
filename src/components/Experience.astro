@@ -1,17 +1,17 @@
 ---
 import Section from './Section.astro';
 import TagList from './TagList.astro';
-import { experience } from '../data/site';
+import { experience, profile } from '../data/site';
 ---
 
 <Section id="experience" title="Experience">
-  <ol class="space-y-14">
+  <ol class="group/list space-y-4">
     {experience.map((job) => (
-      <li class="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-8">
+      <li class="grid gap-2 rounded-lg p-4 transition-[opacity,background-color] duration-200 sm:-mx-4 sm:grid-cols-[9rem_1fr] sm:gap-8 lg:hover:bg-accent/[0.04] lg:group-hover/list:opacity-50 lg:hover:!opacity-100">
         <p class="text-sm tabular-nums text-text-muted sm:pt-0.5">{job.period}</p>
         <div>
           <h3 class="font-medium text-text-primary">
-            {job.title} <span class="text-text-muted">·</span> {job.company}
+            {job.title} <span class="text-text-muted">·</span> <span class="text-accent">{job.company}</span>
           </h3>
           <p class="mt-1 text-sm text-text-muted">
             {[job.type, job.location].filter(Boolean).join(' · ')}
@@ -34,4 +34,5 @@ import { experience } from '../data/site';
       </li>
     ))}
   </ol>
+  <a href={profile.resume} target="_blank" rel="noopener" class="link mt-8 inline-block text-sm">View full résumé</a>
 </Section>

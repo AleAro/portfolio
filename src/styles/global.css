@@ -10,7 +10,7 @@
   --color-text-primary: #ededef;
   --color-text-secondary: #a0a0a8;
   --color-text-muted: #6b6b73;
-  --color-accent: #8ab4ff;
+  --color-accent: #7bd0ff;
 }
 
 @layer base {
@@ -44,7 +44,7 @@
   @apply btn border border-border text-text-primary hover:border-text-muted;
 }
 @utility link {
-  @apply text-text-primary underline decoration-border underline-offset-4 transition-colors duration-150 hover:decoration-text-primary;
+  @apply text-text-primary underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent;
 }
 @utility tag {
   @apply rounded-full border border-border px-2.5 py-0.5 text-xs text-text-secondary;

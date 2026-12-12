@@ -102,6 +102,8 @@ export interface Project {
   tags: string[];
   links: { label: string; href: string; external?: boolean }[];
   image?: string;
+  /** Named animated visual rendered in place of an image. */
+  visual?: 'traffic';
   featured?: boolean;
 }
 
@@ -136,6 +138,16 @@ export const projects: Project[] = [
     links: [{ label: 'Source', href: 'https://github.com/tarazonaa/neo4j-sustentabilidad', external: true }],
   },
   {
+    title: 'Traffic Simulation',
+    category: 'Multi-agent systems',
+    description:
+      'Multi-agent traffic simulation: a Python API (Flask + Mesa) drives car agents while Unity renders the city in real time.',
+    tags: ['Python', 'Flask', 'Mesa', 'C#', 'Unity'],
+    links: [{ label: 'Source', href: 'https://github.com/AleAro/traffic_sym', external: true }],
+    visual: 'traffic',
+    featured: true,
+  },
+  {
     title: 'Ticket Management System',
     category: 'Full stack',
     description:
@@ -145,14 +157,6 @@ export const projects: Project[] = [
       { label: 'Backend', href: 'https://github.com/ronuma/backend-tickets-pmf', external: true },
       { label: 'Frontend', href: 'https://github.com/tarazonaa/tickets-pmf', external: true },
     ],
-  },
-  {
-    title: 'Traffic Simulation',
-    category: 'Multi-agent systems',
-    description:
-      'Multi-agent traffic simulation: a Python API (Flask + Mesa) drives car agents while Unity renders the city in real time.',
-    tags: ['Python', 'Flask', 'Mesa', 'C#', 'Unity'],
-    links: [{ label: 'Source', href: 'https://github.com/AleAro/traffic_sym', external: true }],
   },
 ];
 

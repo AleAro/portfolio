@@ -1,0 +1,114 @@
+---
+// Animated top-down city grid for the Traffic Simulation project.
+// Pure SVG + SMIL, no JS. Geometry is data-driven to avoid repeated markup.
+
+const W = 400;
+const H = 260;
+const ROAD = 22;
+const verticalRoads = [90, 258]; // x positions
+const horizontalRoads = [88, 168]; // y positions
+
+const DASH_FILL = 'rgba(255,255,255,0.12)';
+const EDGE_FILL = 'rgba(255,255,255,0.07)';
+
+// Lane dashes along the road centre, skipping intersections.
+const dashes = (length: number, crossings: number[]) =>
+  Array.from({ length: Math.ceil(length / 18) }, (_, i) => 4 + i * 18).filter(
+    (p) => !crossings.some((c) => p + 12 > c && p < c + ROAD),
+  );
+
+// [x, y, width, height, fill]
+const buildings: [number, number, number, number, string][] = [
+  [4, 4, 42, 38, '#222640'], [50, 4, 35, 24, '#2d3352'], [4, 46, 52, 37, '#1e2235'], [60, 28, 25, 55, '#303756'],
+  [117, 4, 54, 30, '#2a2f45'], [175, 4, 40, 46, '#252839'], [219, 4, 34, 26, '#323a52'], [117, 38, 72, 45, '#1f2235'], [193, 34, 60, 49, '#2d3250'],
+  [285, 4, 46, 42, '#252839'], [335, 4, 61, 30, '#2d3352'], [285, 50, 38, 33, '#303756'], [327, 36, 69, 47, '#1f2235'],
+  [4, 114, 81, 50, '#1e2235'], [4, 114, 38, 22, '#2a2f45'], [46, 126, 39, 38, '#303756'],
+  [117, 114, 62, 50, '#252839'], [183, 114, 70, 50, '#2d3250'], [183, 114, 70, 20, '#303756'],
+  [285, 114, 111, 50, '#1f2235'], [285, 114, 52, 24, '#2a2f45'], [341, 124, 55, 40, '#323a52'],
+  [4, 194, 50, 62, '#1f2235'], [58, 194, 27, 36, '#252839'], [58, 234, 27, 22, '#2d3250'],
+  [117, 194, 70, 62, '#323a52'], [117, 194, 70, 28, '#2a2f45'], [191, 194, 62, 38, '#252839'], [191, 236, 62, 20, '#2d3250'],
+  [285, 194, 44, 62, '#2d3352'], [333, 194, 63, 40, '#252839'], [333, 238, 63, 18, '#1f2235'],
+];
+
+const TEAL = '#64ffda';
+const RED = '#ff6b6b';
+const YELLOW = '#ffd93d';
+
+type Car = { x: number; y: number; w: number; h: number; fill: string; from: string; to: string; dur: number; begin: number; opacity?: number };
+
+const cars: Car[] = [
+  { x: 0, y: 100, w: 12, h: 6, fill: TEAL, from: '-20 0', to: '420 0', dur: 7, begin: 0 },
+  { x: 0, y: 180, w: 10, h: 5, fill: TEAL, from: '-20 0', to: '420 0', dur: 9, begin: 3 },
+  { x: 0, y: 92, w: 12, h: 6, fill: RED, from: '420 0', to: '-20 0', dur: 8, begin: 1 },
+  { x: 0, y: 172, w: 10, h: 5, fill: YELLOW, from: '420 0', to: '-20 0', dur: 6, begin: 4 },
+  { x: 103, y: 0, w: 6, h: 10, fill: TEAL, from: '0 -20', to: '0 280', dur: 8, begin: 2 },
+  { x: 261, y: 0, w: 6, h: 10, fill: RED, from: '0 280', to: '0 -20', dur: 7, begin: 0 },
+  { x: 93, y: 0, w: 6, h: 10, fill: YELLOW, from: '0 280', to: '0 -20', dur: 9, begin: 5 },
+  { x: 271, y: 0, w: 6, h: 10, fill: TEAL, from: '0 -20', to: '0 280', dur: 11, begin: 6, opacity: 0.7 },
+];
+---
+
+<svg
+  viewBox={`0 0 ${W} ${H}`}
+  preserveAspectRatio="xMidYMid slice"
+  role="img"
+  aria-label="Animated top-down city grid with cars moving through intersections"
+  class="h-full w-full"
+  data-traffic
+>
+  <rect width={W} height={H} fill="#0f1117" />
+
+  {verticalRoads.map((x) => (
+    <>
+      <rect x={x} y="0" width={ROAD} height={H} fill="#1b1e2d" />
+      <rect x={x - 1} y="0" width="1" height={H} fill={EDGE_FILL} />
+      <rect x={x + ROAD} y="0" width="1" height={H} fill={EDGE_FILL} />
+      {dashes(H, horizontalRoads).map((y) => (
+        <rect x={x + ROAD / 2 - 0.5} y={y} width="1" height="12" fill={DASH_FILL} />
+      ))}
+    </>
+  ))}
+
+  {horizontalRoads.map((y) => (
+    <>
+      <rect x="0" y={y} width={W} height={ROAD} fill="#1b1e2d" />
+      <rect x="0" y={y - 1} width={W} height="1" fill={EDGE_FILL} />
+      <rect x="0" y={y + ROAD} width={W} height="1" fill={EDGE_FILL} />
+      {dashes(W, verticalRoads).map((x) => (
+        <rect x={x} y={y + ROAD / 2 - 0.5} width="12" height="1" fill={DASH_FILL} />
+      ))}
+    </>
+  ))}
+
+  {verticalRoads.flatMap((x) =>
+    horizontalRoads.map((y) => <rect x={x} y={y} width={ROAD} height={ROAD} fill="#1e2233" />),
+  )}
+
+  {buildings.map(([x, y, w, h, fill]) => <rect x={x} y={y} width={w} height={h} rx="1" fill={fill} />)}
+
+  {cars.map((car) => (
+    <g>
+      <rect x={car.x} y={car.y} width={car.w} height={car.h} rx="1" fill={car.fill} opacity={car.opacity} />
+      <animateTransform
+        attributeName="transform"
+        type="translate"
+        from={car.from}
+        to={car.to}
+        dur={`${car.dur}s`}
+        begin={`${car.begin}s`}
+        repeatCount="indefinite"
+      />
+    </g>
+  ))}
+</svg>
+
+<script>
+  // Save CPU: only animate while visible, and never for reduced-motion users.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<SVGSVGElement>('[data-traffic]').forEach((svg) => {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !reduceMotion.matches) svg.unpauseAnimations();
+      else svg.pauseAnimations();
+    }).observe(svg);
+  });
+</script>

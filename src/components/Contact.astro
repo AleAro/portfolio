@@ -19,6 +19,7 @@ const inputClass =
       </p>
       <p class="mt-6 text-text-secondary">
         Email me at <a href={`mailto:${profile.email}`} class="link">{profile.email}</a>
+        <button type="button" class="ml-1 text-sm text-text-muted transition-colors hover:text-accent" data-copy={profile.email}>Copy</button>
         or call <a href={profile.phone.href} class="link">{profile.phone.display}</a>.
       </p>
       <ul class="mt-6 flex gap-6 text-sm">
@@ -48,6 +49,13 @@ const inputClass =
 </Section>
 
 <script>
+  const copyButton = document.querySelector<HTMLButtonElement>('[data-copy]');
+  copyButton?.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(copyButton.dataset.copy ?? '');
+    copyButton.textContent = 'Copied';
+    setTimeout(() => (copyButton.textContent = 'Copy'), 1500);
+  });
+
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   const status = form?.querySelector<HTMLElement>('[data-form-status]');
   const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');

@@ -1,7 +1,7 @@
 ---
 import { nav, profile } from '../data/site';
 
-const linkClass = 'text-sm text-text-secondary transition-colors hover:text-text-primary';
+const linkClass = 'text-sm text-text-secondary transition-colors hover:text-accent';
 ---
 
 <header class="sticky top-0 z-50 border-b border-transparent bg-background/80 backdrop-blur-md transition-colors" data-header>
@@ -9,7 +9,7 @@ const linkClass = 'text-sm text-text-secondary transition-colors hover:text-text
     <a href="#top" class="text-sm font-semibold tracking-tight">{profile.name}</a>
 
     <nav aria-label="Primary" class="hidden items-center gap-8 md:flex">
-      {nav.map((item) => <a href={`#${item.id}`} class={linkClass}>{item.label}</a>)}
+      {nav.map((item) => <a href={`#${item.id}`} class={`${linkClass} aria-[current=true]:text-accent`} data-nav-link>{item.label}</a>)}
       <a href={profile.resume} target="_blank" rel="noopener" class={linkClass}>Resume</a>
     </nav>
 
@@ -48,4 +48,22 @@ const linkClass = 'text-sm text-text-secondary transition-colors hover:text-text
   const onScroll = () => header?.classList.toggle('border-border', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  // Highlight the nav link of the section currently in view.
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        links.forEach((link) =>
+          link.setAttribute('aria-current', String(link.hash === `#${entry.target.id}`)),
+        );
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  links.forEach((link) => {
+    const section = document.querySelector(link.hash);
+    if (section) sectionObserver.observe(section);
+  });
 </script>
