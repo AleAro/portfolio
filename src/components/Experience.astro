@@ -1,84 +1,37 @@
 ---
-const experiences = [
-  {
-    title: "Software Engineer I",
-    company: "Past Post",
-    location: "Remote",
-    period: "08/2022 – Present",
-    bullets: [
-      "Develop and launch iOS & Android applications with a focus on front-end development.",
-      "Implement and enhance backend services on AWS (Lambda, API Gateway, DynamoDB), improving reliability and scalability.",
-      "Analyze user feedback and performance metrics to drive continuous product improvements.",
-    ],
-    technologies: ["React Native", "Flutter", "AWS Lambda", "DynamoDB", "API Gateway", "TypeScript"],
-  },
-  {
-    title: "Software Engineer Intern",
-    company: "TeachersPro",
-    location: "Madrid, Spain",
-    period: "08/2024 – 01/2025",
-    bullets: [
-      "Migrated a production web platform to a mobile environment, ensuring performance, usability, and feature parity.",
-      "Collaborated with designers and backend engineers to deliver a stable mobile release.",
-    ],
-    technologies: ["React Native", "JavaScript", "REST APIs"],
-  },
-  {
-    title: "BPM & Continuous Improvement Intern",
-    company: "Hellmann Worldwide Logistics",
-    location: "Mexico City, MX (Remote)",
-    period: "03/2021 – 07/2021",
-    bullets: [
-      "Developed and implemented standardized procedures to streamline business process management and optimize operational workflows.",
-      "Analyzed key performance metrics to identify areas for efficiency and cost reduction.",
-    ],
-    technologies: ["Process Modeling", "KPI Analysis", "Documentation"],
-  },
-];
+import Section from './Section.astro';
+import TagList from './TagList.astro';
+import { experience } from '../data/site';
 ---
 
-<section id="experience" class="py-28 bg-surface relative">
-  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+<Section id="experience" title="Experience">
+  <ol class="space-y-14">
+    {experience.map((job) => (
+      <li class="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-8">
+        <p class="text-sm tabular-nums text-text-muted sm:pt-0.5">{job.period}</p>
+        <div>
+          <h3 class="font-medium text-text-primary">
+            {job.title} <span class="text-text-muted">·</span> {job.company}
+          </h3>
+          <p class="mt-1 text-sm text-text-muted">
+            {[job.type, job.location].filter(Boolean).join(' · ')}
+          </p>
 
-    <div class="mb-16 reveal">
-      <span class="font-mono text-xs tracking-[0.2em] text-primary uppercase mb-2 block">Where I've Worked</span>
-      <h2 class="font-headline text-4xl md:text-5xl font-extrabold tracking-tight text-text-primary">Experience</h2>
-    </div>
+          {job.summary && <p class="mt-4 leading-relaxed text-text-secondary">{job.summary}</p>}
 
-    <div class="space-y-6">
-      {experiences.map((exp) => (
-        <div class="reveal group bg-surface-high border border-outline/10 hover:border-primary/20 rounded-2xl p-8 transition-all duration-300">
-          <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-5">
-            <div>
-              <h3 class="font-headline text-xl font-bold text-text-primary group-hover:text-primary transition-colors duration-200 mb-1">
-                {exp.title}
-              </h3>
-              <p class="font-mono text-sm text-primary">{exp.company}</p>
+          {job.bullets.length > 0 && (
+            <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-text-secondary marker:text-text-muted">
+              {job.bullets.map((bullet) => <li>{bullet}</li>)}
+            </ul>
+          )}
+
+          {job.technologies.length > 0 && (
+            <div class="mt-5">
+              <TagList items={job.technologies} />
             </div>
-            <div class="flex flex-col lg:items-end gap-1">
-              <span class="font-mono text-xs text-text-secondary tracking-wider">{exp.period}</span>
-              <span class="font-mono text-xs text-outline">{exp.location}</span>
-            </div>
-          </div>
-
-          <ul class="space-y-2 mb-6">
-            {exp.bullets.map((b) => (
-              <li class="flex gap-3 text-text-secondary text-sm leading-relaxed">
-                <span class="text-primary mt-1 flex-shrink-0">›</span>
-                <span>{b}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div class="flex flex-wrap gap-2">
-            {exp.technologies.map((tech) => (
-              <span class="px-3 py-1 bg-surface border border-outline/20 text-text-secondary rounded-md text-[11px] font-mono uppercase tracking-widest">
-                {tech}
-              </span>
-            ))}
-          </div>
+          )}
         </div>
-      ))}
-    </div>
-  </div>
-</section>
+      </li>
+    ))}
+  </ol>
+</Section>

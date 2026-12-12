@@ -1,24 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
-import AnimatedHero from '../components/AnimatedHero.jsx';
-import AnimatedAbout from '../components/AnimatedAbout.jsx';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
 import Skills from '../components/Skills.astro';
-import AnimatedProjects from '../components/AnimatedProjects.jsx';
-import AnimatedContact from '../components/AnimatedContact.jsx';
+import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Layout title="Alejandro Arouesty">
-	<Navigation />
-	<main>
-		<AnimatedHero client:load />
-		<AnimatedAbout client:load />
-		<Experience />
-		<Skills />
-		<AnimatedProjects client:load />
-		<AnimatedContact client:load />
-	</main>
-	<Footer />
+<Layout>
+  <Navigation />
+  <main>
+    <Hero />
+    <About />
+    <Experience />
+    <Projects />
+    <Skills />
+    <Contact />
+  </main>
+  <Footer />
 </Layout>

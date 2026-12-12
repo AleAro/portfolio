@@ -1,0 +1,18 @@
+---
+// Shared section shell: a label column on the left (desktop), content on the right.
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section id={id} class="container-page border-t border-border py-20 md:py-28" aria-labelledby={`${id}-title`}>
+  <div class="grid gap-8 md:grid-cols-[12rem_1fr] md:gap-12">
+    <h2 id={`${id}-title`} class="reveal eyebrow md:sticky md:top-24 md:self-start">{title}</h2>
+    <div class="reveal">
+      <slot />
+    </div>
+  </div>
+</section>

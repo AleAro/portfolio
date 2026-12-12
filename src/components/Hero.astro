@@ -1,0 +1,23 @@
+---
+import { experience, profile } from '../data/site';
+
+const current = experience[0];
+---
+
+<section id="top" class="container-page pb-20 pt-24 md:pb-28 md:pt-36">
+  <div class="reveal max-w-3xl">
+    <p class="eyebrow mb-6">
+      {current.title} at {current.company} · {profile.location}
+    </p>
+    <h1 class="text-4xl font-semibold leading-[1.1] tracking-tight text-balance md:text-6xl">
+      {profile.name}
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-text-secondary text-pretty">
+      {profile.intro}
+    </p>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href="#projects" class="btn-primary">View my work</a>
+      <a href={profile.resume} target="_blank" rel="noopener" class="btn-secondary">Download CV</a>
+    </div>
+  </div>
+</section>
